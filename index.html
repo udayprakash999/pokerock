@@ -13,49 +13,76 @@
   </head>
   <body>
     <div class="app-wrapper">
-      <header>
-        <nav>
-          <div class="nav-wrapper">
-            <h3>PokeRock</h3>
-            <a href=""><i class="fa-brands fa-github"></i></a>
-          </div>
-        </nav>
-        <div class="hero">
-          <div class="hero-background"></div>
-          <div class="hero-overlay">
-            <div class="hero-content">
-              <h3>Rock your Pokemons.</h3>
-              <h1>Find your next favourite.</h1>
-              <h4>Explore the creatures of the Pokemon World.</h4>
-              <div class="scroller">
-                <i class="fa-solid fa-angles-down"></i>
+      <div class="headerDiv">
+        <header>
+          <nav>
+            <div class="nav-wrapper">
+              <h3>PokeRock</h3>
+              <a href=""><i class="fa-brands fa-github"></i></a>
+            </div>
+          </nav>
+          <div class="hero">
+            <div class="hero-background"></div>
+            <div class="hero-overlay">
+              <div class="hero-content">
+                <h3>Rock your Pokemons.</h3>
+                <h1>Find your next favourite.</h1>
+                <h4>Scroll down now to explore the creatures of the Pokemon World.</h4>
+                <div class="scroller" id="scrollDown">
+                  <i class="fa-solid fa-angles-down"></i>
+                </div>
+                <div class="hero-card"></div>
               </div>
             </div>
           </div>
-        </div>
-      </header>
-      <main>
-        <div class="main-header">
-          <form class="search-bar">
-            <input type="text" placeholder="Find your Pokemon" />
-            <div class="search-btn">
-              <button type="submit">Search</button>
+        </header>
+      </div>
+      <div class="mainDiv">
+        <main>
+          <div class="main-header">
+            <div class="home-icon" id="scrollTop">
+              <i class="fa-solid fa-house"></i>
             </div>
-          </form>
-        </div>
-        <div class="main-wrapper">
-          <div id="pokemonWrapper"></div>
-        </div>
-        <div class="main-footer">
-          <div class="pagination">
-            <button id="prev" disabled>
-              <i class="fa-solid fa-arrow-left"></i>
-            </button>
-            <span id="pageNum"></span>
-            <button id="next"><i class="fa-solid fa-arrow-right"></i></button>
+            <form class="search-bar">
+              <input type="text" placeholder="Find your Pokemon" />
+              <div class="search-btn">
+                <button type="submit">Search</button>
+              </div>
+            </form>
           </div>
-        </div>
-      </main>
+          <div class="main-wrapper">
+            <div id="pokemonWrapper">
+              <div class="pokemon-card" data-id="001">
+                <div class="card-header">
+                  <div class="card-id">No//001</div>
+                </div>
+                <div class="pokemon-image">
+                  <img
+                    src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png"
+                  />
+                </div>
+                <div class="card-footer">
+                  <div class="pokemon-name">bulbasaur</div>
+                  <div class="tags">
+                    <div class="tag">grass</div>
+
+                    <div class="tag">poison</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="main-footer">
+            <div class="pagination">
+              <button id="prev" disabled>
+                <i class="fa-solid fa-arrow-left"></i>
+              </button>
+              <span id="pageNum"></span>
+              <button id="next"><i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </div>
+        </main>
+      </div>
     </div>
     <script src="app.js"></script>
   </body>

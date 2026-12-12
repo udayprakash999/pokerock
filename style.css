@@ -38,11 +38,29 @@ a {
   font-family: var(--sans);
 }
 .app-wrapper {
-  min-height: 100vh;
+  height: 100vh;
   padding-bottom: 1rem;
   background: var(--background);
   color: var(--color);
   font-family: var(--sans);
+  overflow: hidden;
+}
+.headerDiv,
+.mainDiv {
+  width: 100%;
+  height: 100vh;
+  position: absolute;
+  inset: 0;
+}
+.headerDiv {
+  z-index: 500;
+  transition: all 0.75s ease-in-out;
+}
+.headerDiv.scrolled {
+  top: -100%;
+}
+.mainDiv {
+  z-index: 400;
 }
 
 header {
@@ -50,7 +68,7 @@ header {
   height: 100vh;
   position: relative;
   color: var(--background);
-  display: none;
+  /* display: none; */
 }
 /* nav */
 nav {
@@ -134,19 +152,57 @@ nav a:hover {
   font-size: 2rem;
   opacity: 0.6;
   transform: translateX(-50%);
+  animation: scroller 1s infinite ease;
 }
-
+@keyframes scroller {
+  0% {
+    opacity: 0.4;
+    line-height: 0.6;
+  }
+  50% {
+    opacity: 1;
+    line-height: 1.5;
+  }
+  100% {
+    opacity: 0.4;
+    line-height: 0.6;
+  }
+}
+.hero-card {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  padding: 0 4rem;
+}
+header .pokemon-card {
+  backdrop-filter: blur(2px);
+  border: 1px solid var(--accent);
+  box-shadow: 1px 1px 2px var(--accent-hover);
+  transition: all 0.5s ease-in;
+}
+header .pokemon-card:hover {
+  scale: 1.2;
+}
+header .pokemon-card .pokemon-image {
+  width: 15vw;
+  height: auto;
+}
 /* main */
 main {
   width: 100%;
   height: 100vh;
+  background: var(--background);
 }
 .main-header {
-  height: 20%;
+  height: 10%;
   padding: 2rem 3rem;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
+}
+.main-header .home-icon {
+  font-size: 2rem;
 }
 .search-bar {
   width: 30%;
@@ -163,14 +219,140 @@ main {
 .search-bar button {
   background: none;
   border: none;
+  outline: none;
   font-size: 1.25rem;
+}
+.search-bar input {
+  width: 100%;
 }
 
 .main-wrapper {
-  height: 65%;
+  height: 80%;
+  width: 100%;
+  padding: 2rem 1rem;
+  overflow: auto;
+}
+.main-wrapper::-webkit-scrollbar {
+  width: 0px;
+}
+#pokemonWrapper {
+  width: 90%;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+.pokemon-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  box-shadow: 1px 1px 3px var(--muted);
+}
+.card-header {
+  width: 100%;
+  padding: 0 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card-id {
+  color: var(--muted);
+  font-family: var(--monospace);
+}
+.pokemon-image {
+  width: 90%;
+  position: relative;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--muted);
+}
+
+.pokemon-image .pokemonHover {
+  opacity: 0;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.pokemon-card:hover .pokemon-image .pokemonHover {
+  opacity: 1;
+}
+.pokemon-card:hover .pokemon-image .pokemonArtwork {
+  opacity: 0;
+}
+.pokemon-card img {
+  width: 90%;
+  height: auto;
+  transition: all 0.15s ease-in-out;
+}
+
+.card-footer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1rem 0rem;
+}
+.pokemon-name {
+  font-family: var(--display);
+  font-weight: 600;
+  text-transform: capitalize;
+  font-size: 1.25rem;
+}
+.pokemon-card:hover .tags .tag {
+  color: var(--accent);
+  background: var(--color);
+  padding: 0.25rem 1rem;
+}
+.tags {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
   width: 100%;
 }
+.tags .tag {
+  border: 1px solid var(--muted);
+  border-radius: 1rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  text-transform: capitalize;
+  box-shadow: 1px 0px 4px var(--muted);
+  transition: all 0.25s ease;
+}
+
 .main-footer {
-  height: 15%;
+  height: 10%;
   width: 100%;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+.pagination button {
+  padding: 0.5rem 1.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: var(--color);
+  color: var(--accent);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.pagination button:hover {
+  background: var(--accent-hover);
+}
+.pagination button:disabled {
+  background: grey;
+}
+.pagination button:hover:disabled {
+  background: gray;
 }
