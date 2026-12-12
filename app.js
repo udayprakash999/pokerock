@@ -21,7 +21,7 @@ scrollTop.addEventListener("click", () => {
 
 async function searchPokemon(query) {
   const searchT = query.trim().toLowerCase();
-
+  console.log(searchT);
   if (!searchT) {
     fetchPokemonPage(1);
     return;
@@ -41,7 +41,8 @@ async function searchPokemon(query) {
     const pokemon = await response.json();
     pokemonWrapper.innerHTML = "";
 
-    generateCard(pokemon);
+    const card = generateCard(pokemon);
+    pokemonWrapper.appendChild(card);
 
     pageNum.textContent = "Search Result";
     prevBtn.disabled = true;
@@ -57,9 +58,7 @@ async function searchPokemon(query) {
 
 searchForm.addEventListener("submit", (e) => {
   e.preventDefault();
-
   const query = searchInput.value;
-
   searchPokemon(query);
 });
 
