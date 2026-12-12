@@ -1,6 +1,10 @@
-# PokeRock
+# PokeRock - v2
 
 PokeRock is a interactive pokemon explorer built using HTML,CSS and JavaScript. it uses the PokeAPI to fetch Pokemon data and display it in a responsive card bsed interface.
+
+# What changed in v2
+
+UI is changed to give it a parallax look with an pokemon hero section, working is changed to show a random pokemon everytime you open in hero section. New artworks are added to each card, visible on hover.
 
 # Demo
 
